@@ -1,0 +1,35 @@
+/* Stacked Cards Container */
+[data-stack-outer] {
+  overflow: visible !important;
+}
+
+#about,
+#services,
+#mission,
+#service-plans,
+#our-process,
+#benefits,
+#contact {
+  background-clip: padding-box;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.card-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.card-inner {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Responsive - Disable sticky on mobile */
+@media (max-width: 768px) {
+  div[style*="position: sticky"] {
+    position: relative !important;
+    transform: none !important;
+    opacity: 1 !important;
+    border-radius: 0 !important;
+  }
+}

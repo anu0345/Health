@@ -1,0 +1,238 @@
+#our-process {
+  background: var(--off-white);
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.process-top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    var(--red-light) 30%,
+    var(--blue-mid) 70%,
+    var(--blue) 100%
+  );
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.process-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px 32px;
+  position: relative;
+  border: 1.5px solid var(--grey-light);
+  transition: var(--transition);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.process-card.visible {
+  animation: fadeUp 0.65s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.process-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.process-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.process-blue::after {
+  background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+}
+
+.process-red::after {
+  background: linear-gradient(90deg, var(--red), var(--red-light));
+}
+
+.process-card:hover::after {
+  transform: scaleX(1);
+}
+
+.process-step-num {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--grey-light);
+  line-height: 1;
+  transition: color 0.3s;
+  user-select: none;
+}
+
+.process-card:hover .process-step-num {
+  color: #e0e8f8;
+}
+
+.process-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.process-blue .process-icon-wrap {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.process-red .process-icon-wrap {
+  background: var(--red-pale);
+  color: var(--red);
+}
+
+.process-card:hover .process-icon-wrap {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.process-blue:hover .process-icon-wrap {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.process-red:hover .process-icon-wrap {
+  background: var(--red);
+  color: var(--white);
+}
+
+.process-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 10px;
+}
+
+.process-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.process-cta {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.process-cta.visible {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.process-cta-inner {
+  background: linear-gradient(
+    135deg,
+    var(--blue-dark) 0%,
+    #1e2a5e 50%,
+    #3b0d0d 100%
+  );
+  border-radius: var(--radius-lg);
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.process-cta-icon {
+  font-size: 2.4rem;
+  color: var(--red-light);
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.process-cta-inner > div {
+  flex: 1;
+}
+
+.process-cta-inner h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.process-cta-inner p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #our-process {
+    padding: 60px 0;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .process-card {
+    padding: 28px 22px 24px;
+  }
+
+  .process-step-num {
+    font-size: 2.8rem;
+  }
+
+  .process-cta-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 20px;
+  }
+
+  .process-cta-icon {
+    font-size: 2rem;
+  }
+}
